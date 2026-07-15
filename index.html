@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoVenda - Carros Novos e Usados</title>
+    <style>
+        /* ESTILOS GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        :root {
+            --primaria: #1a237e;
+            --secundaria: #ff6f00;
+            --claro: #f5f5f5;
+            --escuro: #212121;
+            --sombra: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        body {
+            background-color: var(--claro);
+            color: var(--escuro);
+            line-height: 1.6;
+        }
+
+        /* CABEÇALHO */
+        header {
+            background: linear-gradient(135deg, var(--primaria), #283593);
+            color: white;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--sombra);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secundaria);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secundaria);
+        }
+
+        /* SEÇÃO INICIAL */
+        .banner {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 8rem 5%;
+        }
+
+        .banner h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .banner p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            background: var(--secundaria);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #e65100;
+            transform: translateY(-2px);
+        }
+
+        /* FILTRO */
+        .filtro {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 5%;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--sombra);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filtro label {
+            font-weight: 500;
+            margin-right: 0.5rem;
+        }
+
+        .filtro select, .filtro input {
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* LISTA DE CARROS */
+        .estoque {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 5%;
+        }
+
+        .estoque h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primaria);
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--secundaria);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .grade-carros {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-carro {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--sombra);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .card-carro:hover {
+            transform: translateY(-8px);
+        }
+
+        .card-carro img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .info-carro {
+            padding: 1.5rem;
+        }
+
+        .info-carro h3 {
+            font-size: 1.4rem;
+            color: var(--primaria);
+            margin-bottom: 0.5rem;
+        }
+
+        .preco {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--secundaria);
+            margin: 0.8rem 0;
+        }
+
+        .detalhes {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* FORMULÁRIO CONTATO */
+        .contato {
+            background: var(--escuro);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .contato h2 {
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input, textarea {
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* RODAPÉ */
+        footer {
+            background: var(--primaria);
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 1.2rem;
+            }
+
+            .banner h1 {
+                font-size: 2rem;
+            }
+
+            .filtro {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">AutoVenda</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#estoque">Veículos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- BANNER INICIAL -->
+    <section class="banner" id="inicio">
+        <h1>Encontre o Carro dos Seus Sonhos</h1>
+        <p>Qualidade, procedência e as melhores condições de pagamento para você!</p>
+        <a href="#estoque" class="btn">Ver Estoque</a>
+    </section>
+
+    <!-- FILTRO DE BUSCA -->
+    <section class="filtro">
+        <div>
+            <label>Marca:</label>
+            <select id="marca">
+                <option value="todas">Todas</option>
+                <option value="fiat">Fiat</option>
+                <option value="chevrolet">Chevrolet</option>
+                <option value="volkswagen">Volkswagen</option>
+                <option value="ford">Ford</option>
+                <option value="toyota">Toyota</option>
+            </select>
+        </div>
+        <div>
+            <label>Ano até:</label>
+            <select id="ano">
+                <option value="todos">Todos</option>
+                <option value="2024">2024</option>
+                <option value="2022">2022</option>
+                <option value="2020">2020</option>
+                <option value="2018">2018</option>
+            </select>
+        </div>
+        <div>
+            <label>Preço até:</label>
+            <select id="preco">
+                <option value="todos">Todos</option>
+                <option value="80000">R$ 80.000</option>
+                <option value="120000">R$ 120.000</option>
+                <option value="180000">R$ 180.000</option>
+                <option value="250000">R$ 250.000</option>
+            </select>
+        </div>
+        <button class="btn" onclick="filtrarCarros()">Buscar</button>
+    </section>
+
+    <!-- LISTA DE VEÍCULOS -->
+    <section class="estoque" id="estoque">
+        <h2>Nosso Estoque</h2>
+        <div class="grade-carros" id="lista-carros"></div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contato" id="contato">
+        <h2>Solicite uma Proposta</h2>
+        <form id="form-contato">
+            <input type="text" placeholder="Seu nome" required>
+            <input type="tel" placeholder="Telefone com DDD" required>
+            <input type="email" placeholder="Seu e-mail" required>
+            <textarea placeholder="Qual veículo te interessa? Dúvidas?"></textarea>
+            <button type="submit" class="btn">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>© 2026 AutoVenda Veículos. Todos os direitos reservados.</p>
+        <p>Nova Friburgo - RJ | Telefone: (22) 9XXXX-XXXX</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // BANCO DE DADOS DE CARROS
+        const carros = [
+            {
+                modelo: "Fiat Argo 1.0",
+                marca: "fiat",
+                ano: 2023,
+                preco: 79900,
+                km: 18000,
+                combustivel: "Flex",
+                imagem: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+            },
+            {
+                modelo: "Chevrolet Onix 1.0 Turbo",
+                marca: "chevrolet",
+                ano: 2024,
+                preco: 115900,
+                km: 5000,
+                combustivel: "Flex",
+                imagem: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+            },
+            {
+                modelo: "Volkswagen T-Cross 1.4",
+                marca: "volkswagen",
+                ano: 2022,
+                preco: 149900,
+                km: 42000,
+                combustivel: "Gasolina",
+                imagem: "https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+            },
+            {
+                modelo: "Ford Ka 1.5",
+                marca: "ford",
+                ano: 2020,
+                preco: 68500,
+                km: 55000,
+                combustivel: "Flex",
+                imagem: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+            },
+            {
+                modelo: "Toyota Corolla 2.0",
+                marca: "toyota",
+                ano: 2023,
+                preco: 189900,
+                km: 22000,
+                combustivel: "Flex",
+                imagem: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+            },
+            {
+                modelo: "Fiat Toro 1.8",
+                marca: "fiat",
+                ano: 2021,
+                preco: 132000,
+                km: 38000,
+                combustivel: "Diesel",
+                imagem: "https://images.unsplash.com/photo-1581540222194-0def2dda95b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+            }
+        ];
+
+        // EXIBIR CARROS NA TELA
+        function exibirCarros(lista) {
+            const container = document.getElementById('lista-carros');
+            container.innerHTML = '';
+
+            lista.forEach(carro => {
+                const card = document.createElement('div');
+                card.className = 'card-carro';
+                card.innerHTML = `
+                    <img src="${carro.imagem}" alt="${carro.modelo}">
+                    <div class="info-carro">
+                        <h3>${carro.modelo}</h3>
+                        <p class="preco">R$ ${carro.preco.toLocaleString('pt-BR')}</p>
+                        <div class="detalhes">
+                            <span>Ano: ${carro.ano}</span>
+                            <span>KM: ${carro.km.toLocaleString('pt-BR')}</span>
+                            <span>${carro.combustivel}</span>
+                        </div>
+                        <button class="btn" style="width:100%">Solicitar Proposta</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // FILTRAR CARROS
+        function filtrarCarros() {
+            const marca = document.getElementById('marca').value;
+            const ano = document.getElementById('ano').value;
+            const preco = document.getElementById('preco').value;
+
+            let filtrado = carros.filter(carro => {
+                const filtraMarca = marca === 'todas' || carro.marca === marca;
+                const filtraAno = ano === 'todos' || carro.ano <= parseInt(ano);
+                const filtraPreco = preco === 'todos' || carro.preco <= parseInt(preco);
+                return filtraMarca && filtraAno && filtraPreco;
+            });
+
+            exibirCarros(filtrado);
+        }
+
+        // ENVIO DO FORMULÁRIO
+        document.getElementById('form-contato').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Entraremos em contato em breve 📞');
+            e.target.reset();
+        });
+
+        // INICIALIZAR COM TODOS OS CARROS
+        exibirCarros(carros);
+    </script>
+</body>
+</html>
+
